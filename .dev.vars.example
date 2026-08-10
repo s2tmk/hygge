@@ -1,0 +1,6 @@
+# Initial PoC uses a local demo session instead of Google OAuth.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+AUTH_SECRET=
+VAPID_PRIVATE_KEY=
+ADMIN_GOOGLE_SUBJECTS=[]
