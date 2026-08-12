@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "koselig",
+  "name": "hygge",
   "main": "./src/server/index.ts",
   "compatibility_date": "2026-07-18",
   "compatibility_flags": ["nodejs_compat"],
@@ -10,13 +10,13 @@
   },
   "vars": {
     "APP_ENV": "production",
-    "APP_BASE_URL": "https://koselig.example.invalid",
+    "APP_BASE_URL": "https://hygge.example.invalid",
     "VAPID_PUBLIC_KEY": ""
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "koselig-local",
+      "database_name": "hygge-local",
       "database_id": "00000000-0000-0000-0000-000000000001",
       "migrations_dir": "migrations"
     }
@@ -24,7 +24,7 @@
   "r2_buckets": [
     {
       "binding": "MEDIA",
-      "bucket_name": "koselig-media"
+      "bucket_name": "hygge-media"
     }
   ],
   "triggers": {
@@ -32,7 +32,7 @@
   },
   "env": {
     "local": {
-      "name": "koselig-local",
+      "name": "hygge-local",
       "vars": {
         "APP_ENV": "local",
         "APP_BASE_URL": "http://localhost:5173",
@@ -41,7 +41,7 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "koselig-local",
+          "database_name": "hygge-local",
           "database_id": "00000000-0000-0000-0000-000000000001",
           "migrations_dir": "migrations"
         }
@@ -49,12 +49,12 @@
       "r2_buckets": [
         {
           "binding": "MEDIA",
-          "bucket_name": "koselig-media"
+          "bucket_name": "hygge-media"
         }
       ]
     },
     "test": {
-      "name": "koselig-test",
+      "name": "hygge-test",
       "vars": {
         "APP_ENV": "test",
         "APP_BASE_URL": "http://127.0.0.1:5173",
@@ -63,7 +63,7 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "koselig-test",
+          "database_name": "hygge-test",
           "database_id": "00000000-0000-0000-0000-000000000002",
           "migrations_dir": "migrations"
         }
@@ -71,7 +71,7 @@
       "r2_buckets": [
         {
           "binding": "MEDIA",
-          "bucket_name": "koselig-media-test"
+          "bucket_name": "hygge-media-test"
         }
       ]
     }

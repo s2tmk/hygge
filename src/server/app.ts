@@ -8,7 +8,7 @@ import { cancelEvent, createNotification, ensureSchedule, getEvent, getUser, isA
 import { runJobs } from './jobs'
 import type { AppEnv, EventRow, MediaRow, ReservationRow, UserRow } from './types'
 
-const SESSION_COOKIE = 'koselig_session'
+const SESSION_COOKIE = 'hygge_session'
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 
 class ApiFault extends Error {
@@ -572,7 +572,7 @@ app.get('/api/media/:id', async (c) => {
   headers.set('Content-Length', String(media.size_bytes))
   headers.set('X-Content-Type-Options', 'nosniff')
   headers.set('Cache-Control', 'private, no-store')
-  headers.set('Content-Disposition', c.req.query('download') === '1' ? `attachment; filename="koselig-${media.id}.jpg"` : 'inline')
+  headers.set('Content-Disposition', c.req.query('download') === '1' ? `attachment; filename="hygge-${media.id}.jpg"` : 'inline')
   return new Response(object.body, { headers })
 })
 
@@ -747,7 +747,7 @@ app.post('/api/operator/notifications', async (c) => {
     userId: body.userId,
     eventId: body.eventId,
     type: 'operator',
-    title: 'Koselig運営からのお知らせ',
+    title: 'Hygge運営からのお知らせ',
     message,
     createdAt: now,
   })
@@ -841,7 +841,7 @@ app.post('/api/test/seed', async (c) => {
     ['user-kai', 'かい', '1_4', '["dramatic"]', 'male', 0, 2000, clock - 7_000, 0],
     ['user-yui', 'ゆい', 'gte_10', '["nostalgic"]', 'female', 0, 1980, clock - 6_000, 0],
     ['user-outlier', 'すみれ', '1_4', '["minimal"]', 'female', 0, 1970, clock - 5_000, 0],
-    ['user-admin', 'Koselig運営', 'gte_10', '["natural"]', 'undisclosed', 0, 1990, clock - 4_000, 1],
+    ['user-admin', 'Hygge運営', 'gte_10', '["natural"]', 'undisclosed', 0, 1990, clock - 4_000, 1],
   ] as const
   for (const user of users) {
     await c.env.DB.prepare(

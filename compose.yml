@@ -1,12 +1,12 @@
 services:
-  koselig:
+  hygge:
     build:
       context: .
       target: local
     ports:
       - "5173:5173"
     volumes:
-      - koselig_wrangler_state:/app/.wrangler
+      - hygge_wrangler_state:/app/.wrangler
 
 volumes:
-  koselig_wrangler_state:
+  hygge_wrangler_state:

@@ -15,10 +15,10 @@ self.addEventListener('push', (event: PushEvent) => {
     notificationId = undefined
   }
   event.waitUntil(
-    self.registration.showNotification('Koselig', {
-      body: 'Koseligに新しいお知らせがあります。',
-      icon: '/koselig-mark.svg',
-      badge: '/koselig-mark.svg',
+    self.registration.showNotification('Hygge', {
+      body: 'Hyggeに新しいお知らせがあります。',
+      icon: '/hygge-mark.svg',
+      badge: '/hygge-mark.svg',
       data: { url: '/notifications', notificationId },
     }),
   )

@@ -18,7 +18,7 @@ function collectFiles(path: string): string[] {
   })
 }
 
-describe('Koseligの表現レギュレーション', () => {
+describe('Hyggeの表現レギュレーション', () => {
   it('利用者接点とプロダクト文書に禁止語彙を含めない', () => {
     const root = process.cwd()
     const files = [
@@ -40,7 +40,7 @@ describe('Koseligの表現レギュレーション', () => {
 
   it('PWA用ブランドマークをアプリ内UIへ表示しない', () => {
     const clientFiles = collectFiles(join(process.cwd(), 'src', 'client')).filter((file) => ['.tsx', '.html'].includes(extname(file)))
-    const violations = clientFiles.filter((file) => readFileSync(file, 'utf8').includes('koselig-mark.svg'))
+    const violations = clientFiles.filter((file) => readFileSync(file, 'utf8').includes('hygge-mark.svg'))
 
     expect(violations).toEqual([])
   })

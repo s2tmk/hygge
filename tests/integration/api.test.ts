@@ -149,7 +149,7 @@ describe('Worker API with local D1/R2 bindings', () => {
     const download = await request(`/api/media/${id}?download=1`, { headers: { Cookie: memberCookie } })
     expect(download.status).toBe(200)
     expect(download.headers.get('content-type')).toBe('image/jpeg')
-    expect(download.headers.get('content-disposition')).toBe(`attachment; filename="koselig-${id}.jpg"`)
+    expect(download.headers.get('content-disposition')).toBe(`attachment; filename="hygge-${id}.jpg"`)
     expect(new Uint8Array(await download.arrayBuffer())).toEqual(jpeg)
     expect((await request(`/api/photos/${id}`, { method: 'DELETE', headers: { Cookie: memberCookie } })).status).toBe(403)
   })
