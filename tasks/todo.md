@@ -1,8 +1,8 @@
-# Koselig PoC
+# Hygge PoC
 
 ## Goal / context / constraints / done criteria
 
-- Goal: `App/Koselig.md` と `App/Koselig 実装設計.md` に沿い、登録から後日利用までをローカルで完結できるPWAを実装する。
+- Goal: `App/Hygge.md` と `App/Hygge 実装設計.md` に沿い、登録から後日利用までをローカルで完結できるPWAを実装する。
 - Context: 新規の空ディレクトリ。React + Vite + Hono + TypeScriptを単一アプリとして構成する。
 - Constraints: 初回版はGoogle認証をテストセッションへ置換し、Google Mapsは明示的なプレースホルダーとする。カラーハンティングは8色+白黒の10色を採用する。本番Cloudflare resourceは作成しない。
 - Done: typecheck、lint、unit、integration、C2相当E2E、buildが成功し、仮想ユーザーが登録、予約、当日、後日アルバム、通報、通知、運営、抹消を利用できる。
@@ -192,3 +192,17 @@
 - [ ] 各画面の文言を通覧し、トーン・用語・分かりやすさをブラッシュアップする。
 - [ ] 関連テストを更新し、typecheck、lint、test、buildを実行する。
 - [ ] 検証完了後にCloudflareへデプロイし、本番環境をスモークテストする。
+
+## Issue #1: Change App Name
+
+### Plan
+
+- [x] 大文字・小文字を保持し、全ての旧ブランド表記を `hygge` / `Hygge` / `HYGGE` へ統一する。
+- [x] 名前を含むファイル名、設定、永続識別子、テスト期待値を同じ規則で更新する。
+- [x] 旧名称の残存と新名称の主要表示・設定を自動検証する。
+- [x] typecheck、lint、unit、integration、E2E、build、`git diff --check` を実行する。
+- [x] 独立評価とルート監査で全受け入れ条件を確認する。
+
+### Review
+
+- Generator cycle 1（Plan v1）: ローカルの名前スキャン、typecheck、lint、unit、integration、E2E、production build、差分監査を実施。独立評価は PASS（`independent_evaluation: true`）、AC-1〜AC-5 は SATISFIED、root staged-diff audit は passed、外部副作用はなし。

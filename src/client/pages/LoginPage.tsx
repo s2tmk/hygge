@@ -16,7 +16,7 @@ export function LoginPage() {
     <main className="auth-page">
       <section className="login-card">
         <p className="eyebrow">PHOTO WALK, TOGETHER</p>
-        <h1>Koselig</h1>
+        <h1>Hygge</h1>
         <p className="lead">同じ時間を歩き、<br />違う景色を写す。</p>
         <div className="login-visual" aria-hidden>
           <span>15:00</span><div /><b>PHOTO WALK</b><div /><span>17:30</span>

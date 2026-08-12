@@ -1,6 +1,6 @@
-# Koselig PoC
+# Hygge PoC
 
-`App/Koselig.md` と `App/Koselig 実装設計.md` に基づく、フォトウォーク参加者向けPWAの初回実装です。React SPAとHono APIを1つのCloudflare Workerとして動かし、ローカルD1/R2、Cron相当job、PWA assetsを利用します。
+`App/Hygge.md` と `App/Hygge 実装設計.md` に基づく、フォトウォーク参加者向けPWAの初回実装です。React SPAとHono APIを1つのCloudflare Workerとして動かし、ローカルD1/R2、Cron相当job、PWA assetsを利用します。
 
 ## 初回版の範囲
 
@@ -42,19 +42,19 @@ npm run dev:test
 npm run dev:test -- --port 5175
 ```
 
-以降の `KOSELIG_BASE_URL` は、実際に表示されたURLへ合わせてください。
+以降の `HYGGE_BASE_URL` は、実際に表示されたURLへ合わせてください。
 
 ### 2. データを初期状態へ戻してseedする
 
 別のターミナルBで実行します。何度でも同じ状態からやり直せます。
 
 ```bash
-export KOSELIG_BASE_URL=http://127.0.0.1:5173
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/reset"
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/seed"
+export HYGGE_BASE_URL=http://127.0.0.1:5173
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/reset"
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/seed"
 ```
 
-seed直後の仮想時刻は `2030-06-04 12:00 JST` です。ブラウザで `$KOSELIG_BASE_URL` を開き、開発者ツールのConsoleへ次を貼り付けると、中心personaの「ひより」でログインして予約画面へ移動します。
+seed直後の仮想時刻は `2030-06-04 12:00 JST` です。ブラウザで `$HYGGE_BASE_URL` を開き、開発者ツールのConsoleへ次を貼り付けると、中心personaの「ひより」でログインして予約画面へ移動します。
 
 ```js
 fetch('/api/test/session', {
@@ -79,10 +79,10 @@ fetch('/api/test/session', {
 仮想時刻を締切後の `2030-06-04 17:00 JST` へ進め、定期jobを実行します。
 
 ```bash
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/time" \
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/time" \
   -H 'Content-Type: application/json' \
   -d '{"now":1906790400000}'
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/jobs"
 ```
 
 ブラウザを再読み込みし、次を確認します。
@@ -99,10 +99,10 @@ curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
 仮想時刻を開始時刻の `2030-06-05 15:00 JST` へ進めます。
 
 ```bash
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/time" \
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/time" \
   -H 'Content-Type: application/json' \
   -d '{"now":1906869600000}'
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/jobs"
 ```
 
 「予約」→「当日の案内を見る」と進み、次を操作します。
@@ -122,10 +122,10 @@ curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
 仮想時刻を終了後の `2030-06-05 18:00 JST` へ進め、終了処理を実行します。
 
 ```bash
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/time" \
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/time" \
   -H 'Content-Type: application/json' \
   -d '{"now":1906880400000}'
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/jobs"
 ```
 
 ブラウザを再読み込みして「アルバム」へ移動し、東京都 杉並区のアルバムで次を確認します。
@@ -140,10 +140,10 @@ curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
 仮想時刻を保存期限より後の `2030-07-04 12:00 JST` へ進めます。
 
 ```bash
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/time" \
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/time" \
   -H 'Content-Type: application/json' \
   -d '{"now":1909364400000}'
-curl -fsS -X POST "$KOSELIG_BASE_URL/api/test/jobs"
+curl -fsS -X POST "$HYGGE_BASE_URL/api/test/jobs"
 ```
 
 「アルバム」を再読み込みし、対象アルバムと保存写真が一覧から消えていることを確認します。確認後に初期状態へ戻す場合は、手順2のresetとseedを再実行してください。
@@ -171,7 +171,7 @@ E2Eは `APP_ENV=test` のtest専用D1/R2を使い、仮想時計と次の仮想�
 | `user-hiyori` | ひより | 主参加者。予約から後日までの中心persona |
 | `user-aoi` / `user-ren` / `user-kai` / `user-yui` | あおい / れん / かい / ゆい | 成立条件・当日グループ |
 | `user-outlier` | すみれ | 非隣接年代・越権拒否 |
-| `user-admin` | Koselig運営 | 通報・通知・中止・削除 |
+| `user-admin` | Hygge運営 | 通報・通知・中止・削除 |
 
 C2の条件対応は [`tests/e2e/C2_COVERAGE.md`](tests/e2e/C2_COVERAGE.md) に記載しています。Playwrightはホストにインストール済みのGoogle Chromeを使用します。
 
@@ -180,11 +180,11 @@ C2の条件対応は [`tests/e2e/C2_COVERAGE.md`](tests/e2e/C2_COVERAGE.md) に�
 依存をホストへ入れずにbuildやunit testを再現できます。
 
 ```bash
-docker build --target verify -t koselig-verify .
-docker run --rm koselig-verify npm run typecheck
-docker run --rm koselig-verify npm run lint
-docker run --rm koselig-verify npm test
-docker run --rm koselig-verify npm run build
+docker build --target verify -t hygge-verify .
+docker run --rm hygge-verify npm run typecheck
+docker run --rm hygge-verify npm run lint
+docker run --rm hygge-verify npm test
+docker run --rm hygge-verify npm run build
 ```
 
 固定スナップショットをDockerでローカル起動する場合は次を使います。
@@ -218,7 +218,7 @@ docker compose up --build
 
 ## 表現レギュレーション
 
-- Koseligは恋愛・交際を目的とするサービスとして表現しない。
+- Hyggeは恋愛・交際を目的とするサービスとして表現しない。
 - 参加者の組み合わせには「参加グループ編成」、結果には「参加成立」「予約成立」「参加可否」を使う。
 - 恋愛・交際サービスを直接想起させる語彙は、画面、通知、エラー、ヘルプ、テスト名を含む利用者接点で使用しない。
 - `tests/unit/content-regulation.test.ts` が対象ファイルを走査し、禁止語彙の再混入を検知する。

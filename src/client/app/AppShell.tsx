@@ -33,8 +33,8 @@ export function AppShell({ user }: { user: CurrentUser }) {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <NavLink to="/schedules" className="brand" aria-label="Koselig ホーム">
-          <span>Koselig</span>
+        <NavLink to="/schedules" className="brand" aria-label="Hygge ホーム">
+          <span>Hygge</span>
         </NavLink>
         <div className="user-chip"><span>{user.nickname}</span>{user.isOperator && <b>運営</b>}</div>
       </header>

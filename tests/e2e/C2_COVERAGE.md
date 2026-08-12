@@ -1,6 +1,6 @@
-# Koselig C2 E2E coverage
+# Hygge C2 E2E coverage
 
-`koselig-c2.spec.ts` は、複合条件の各条件が真・偽になる画面/API経路を仮想ユーザーで通す。
+`hygge-c2.spec.ts` は、複合条件の各条件が真・偽になる画面/API経路を仮想ユーザーで通す。
 
 | 業務判断 | True側 | False側 |
 | --- | --- | --- |

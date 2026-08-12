@@ -23,7 +23,7 @@ async function choosePhoto(page: Page, buttonName: string, buffer = png) {
   await fileChooser.setFiles({ name: 'photo.png', mimeType: 'image/png', buffer })
 }
 
-test.describe('Koselig C2 virtual-user journeys', () => {
+test.describe('Hygge C2 virtual-user journeys', () => {
   test.beforeEach(async ({ page }) => resetAndSeed(page))
 
   test('初回ログイン、プロフィール登録、仮予約とキャンセルを完了できる', async ({ page }) => {
@@ -186,7 +186,7 @@ test.describe('Koselig C2 virtual-user journeys', () => {
       downloadLink.click(),
     ])
     expect(await download.failure()).toBeNull()
-    expect(download.suggestedFilename()).toMatch(/^koselig-[\w-]+\.jpg$/)
+    expect(download.suggestedFilename()).toMatch(/^hygge-[\w-]+\.jpg$/)
     const downloadedPath = await download.path()
     expect(downloadedPath).not.toBeNull()
     const downloadedPhoto = await readFile(downloadedPath as string)
@@ -294,8 +294,8 @@ test.describe('Koselig C2 virtual-user journeys', () => {
     await expect(page.locator('.notification-card.unread')).toHaveCount(0)
 
     await page.goto('/settings')
-    await page.getByLabel('確認のため「Koselig」と入力').fill('Koselig')
-    await page.getByRole('button', { name: 'Koseligの登録を抹消する' }).click()
+    await page.getByLabel('確認のため「Hygge」と入力').fill('Hygge')
+    await page.getByRole('button', { name: 'Hyggeの登録を抹消する' }).click()
     await expect(page).toHaveURL(/\/login$/)
     expect((await (await page.request.get('/api/me')).json()).user).toBeNull()
   })

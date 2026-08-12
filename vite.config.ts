@@ -12,17 +12,17 @@ export default defineConfig({
       srcDir: 'src/client',
       filename: 'sw.ts',
       registerType: 'prompt',
-      includeAssets: ['koselig-mark.svg'],
+      includeAssets: ['hygge-mark.svg'],
       manifest: {
-        name: 'Koselig',
-        short_name: 'Koselig',
+        name: 'Hygge',
+        short_name: 'Hygge',
         description: '心地よいフォトウォークのためのPWA',
         theme_color: '#f2f2f4',
         background_color: '#f2f2f4',
         display: 'standalone',
         start_url: '/',
         icons: [
-          { src: '/koselig-mark.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: '/hygge-mark.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
         ],
       },
       injectManifest: {
